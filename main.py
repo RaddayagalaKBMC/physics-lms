@@ -36,10 +36,12 @@ def home():
     return FileResponse("index.html")
 
 @app.get("/logo.jpeg")
+@app.get("/logo.jpg")
 def get_logo():
     return FileResponse("logo.jpeg")
 
 @app.get("/bg.PNG")
+@app.get("/bg.png")
 def get_bg():
     return FileResponse("bg.PNG")    
 
@@ -246,16 +248,18 @@ def upload_payment_slip(
     month: str = Form(...),
     file: UploadFile = File(...)
 ):
-    file_path = os.path.join(UPLOAD_DIR, file.filename)
+    safe_filename = f"{student_index.strip().upper()}_{month.strip()}_{file.filename}"
+    file_path = os.path.join(UPLOAD_DIR, safe_filename)
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
     slip_record = {
-        "student_index": student_index.upper(),
-        "student_name": student_name,
-        "month": month,
-        "file_url": f"/uploads/{file.filename}"
+        "student_index": student_index.strip().upper(),
+        "student_name": student_name.strip(),
+        "month": month.strip(),
+        "file_url": f"/uploads/{safe_filename}"
     }
     slips_col.insert_one(slip_record)
+    slip_record.pop("_id", None)  # Prevents 500 JSON Serialization Error
     return {"status": "Success", "record": slip_record}
 
 @app.get("/fees/slips")
