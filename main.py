@@ -1,29 +1,26 @@
-from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Depends, status
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from typing import Dict, List
+from typing import Dict
 import numpy as np
 import shutil
 import os
 import hashlib
 from pymongo import MongoClient
 
-app = FastAPI(title="Monishka Raddayagala's Physics Class LMS", version="5.0.0")
+app = FastAPI(title="Monishka Raddayagala's Physics Class LMS", version="6.0.0")
 
-# MongoDB Atlas Connection with connect=False to prevent build-time timeout
 MONGO_URL = os.environ.get("MONGO_URL")
 if not MONGO_URL:
     raise RuntimeError("MONGO_URL environment variable is not set!")
 
-# Secure Admin Password from Environment Variables (Fallback provided for local testing)
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "monishka2027")
 
 client = MongoClient(MONGO_URL, connect=False)
 db = client["mcr_physics_lms"]
 
-# Collections
 students_col = db["students"]
 attendance_col = db["attendance"]
 submissions_col = db["submissions"]
@@ -43,7 +40,7 @@ def get_logo():
 @app.get("/bg.PNG")
 @app.get("/bg.png")
 def get_bg():
-    return FileResponse("bg.PNG")    
+    return FileResponse("bg.PNG")
 
 app.add_middleware(
     CORSMiddleware,
@@ -86,6 +83,7 @@ class FullPaperSubmission(BaseModel):
 class ResourceItem(BaseModel):
     title: str
     category: str
+    batch_year: str = "2027"
     link: str
     description: str
 
@@ -94,24 +92,31 @@ class AdminLogin(BaseModel):
 
 @app.post("/students/register")
 def register_student(student: StudentRegister):
-    year_short = student.batch_year[-2:] if len(student.batch_year) >= 2 else "27"
-    count = students_col.count_documents({}) + 1
+    clean_batch = student.batch_year.strip()[:4]
+    year_short = clean_batch[-2:] if len(clean_batch) == 4 and clean_batch.isdigit() else "27"
+    
+    # එක් එක් Batch එකට වෙන වෙනම 001 සිට Index අංක හැදීම (MR27-001, MR29-001)
+    count = students_col.count_documents({"batch_year": student.batch_year}) + 1
     generated_index = f"MR{year_short}-{count:03d}"
+
+    while students_col.find_one({"student_index": generated_index}):
+        count += 1
+        generated_index = f"MR{year_short}-{count:03d}"
 
     hashed_password = hashlib.sha256(student.password.encode()).hexdigest()
 
     new_student = {
         "student_index": generated_index,
-        "full_name": student.full_name,
-        "school": student.school,
-        "batch_year": student.batch_year,
+        "full_name": student.full_name.strip(),
+        "school": student.school.strip(),
+        "batch_year": student.batch_year.strip(),
         "center": student.center,
         "class_type": student.class_type,
-        "phone": student.phone,
+        "phone": student.phone.strip(),
         "password": hashed_password
     }
     students_col.insert_one(new_student)
-    
+
     new_student.pop("_id", None)
     new_student.pop("password", None)
     return {"status": "Success", "student": new_student}
@@ -138,12 +143,12 @@ def build_student_profile(student_index: str):
 
     sub_cursor = submissions_col.find({"student_index": {"$regex": f"^{student_index.strip()}$", "$options": "i"}})
     student_History = []
-    
+
     for sub in sub_cursor:
         sub.pop("_id", None)
         paper_subs = list(submissions_col.find({"paper_id": sub["paper_id"]}))
         paper_subs.sort(key=lambda x: x["total_marks"], reverse=True)
-        
+
         rank = next((i + 1 for i, s in enumerate(paper_subs) if s["student_index"].upper() == student_index.upper()), 1)
         totals = np.array([s["total_marks"] for s in paper_subs])
         mean = float(np.mean(totals))
@@ -198,12 +203,12 @@ def get_paper_analytics(paper_id: str):
     paper_subs = list(submissions_col.find({"paper_id": {"$regex": f"^{paper_id.strip()}$", "$options": "i"}}, {"_id": 0}))
     if not paper_subs:
         raise HTTPException(status_code=404, detail="No submissions found.")
-    
+
     totals = np.array([s["total_marks"] for s in paper_subs])
     mean_score = float(np.mean(totals))
     std_dev = float(np.std(totals))
     sorted_subs = sorted(paper_subs, key=lambda x: x["total_marks"], reverse=True)
-    
+
     leaderboard = []
     top_10 = []
     for rank, sub in enumerate(sorted_subs, start=1):
@@ -233,7 +238,11 @@ def mark_attendance(record: StudentAttendance):
 
 @app.post("/resources/add")
 def add_resource(res: ResourceItem):
-    resources_col.insert_one(res.dict())
+    resources_col.update_one(
+        {"title": res.title.strip(), "batch_year": res.batch_year.strip()},
+        {"$set": res.dict()},
+        upsert=True
+    )
     return {"status": "Success"}
 
 @app.get("/resources/all")
@@ -248,18 +257,25 @@ def upload_payment_slip(
     month: str = Form(...),
     file: UploadFile = File(...)
 ):
-    safe_filename = f"{student_index.strip().upper()}_{month.strip()}_{file.filename}"
+    idx = student_index.strip().upper()
+    mth = month.strip().capitalize()
+    safe_filename = f"{idx}_{mth}_{file.filename}"
     file_path = os.path.join(UPLOAD_DIR, safe_filename)
+
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
+
     slip_record = {
-        "student_index": student_index.strip().upper(),
+        "student_index": idx,
         "student_name": student_name.strip(),
-        "month": month.strip(),
+        "month": mth,
         "file_url": f"/uploads/{safe_filename}"
     }
-    slips_col.insert_one(slip_record)
-    slip_record.pop("_id", None)  # Prevents 500 JSON Serialization Error
+    slips_col.update_one(
+        {"student_index": idx, "month": mth},
+        {"$set": slip_record},
+        upsert=True
+    )
     return {"status": "Success", "record": slip_record}
 
 @app.get("/fees/slips")
