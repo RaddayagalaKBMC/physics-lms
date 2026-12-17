@@ -143,10 +143,9 @@
                             <div>
                                 <label class="block text-xs text-slate-300 mb-1">මධ්‍යස්ථානය</label>
                                 <select id="regCenter" class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm">
-                                    <option value="Sipzone - Ruwanwella">Sipzone - රුවන්වැල්ල</option>
+                                    <option value="Avissawella - Sensei">Avissawella - Sensei (අවිස්සාවේල්ල)</option>
                                     <option value="Navodya - Ruwanwella">Navodya - රුවන්වැල්ල</option>
                                     <option value="Sarasaviya - Gonagaldeniya">Sarasaviya - ගෝනගල්දෙණිය</option>
-                                    <option value="Avissawella">Avissawella - අවිස්සාවේල්ල</option>
                                     <option value="Online">Online Class</option>
                                 </select>
                             </div>
@@ -157,7 +156,7 @@
                                     <option value="Theory + Paper">Theory + Paper</option>
                                     <option value="Revision + Paper">Revision + Paper</option>
                                     <option value="Revision Only">Revision Only</option>
-                                    <option value="Paper Only">Full Paper Only</option>
+                                    <option value="Full Paper Only">Full Paper Only</option>
                                 </select>
                             </div>
                         </div>
@@ -424,13 +423,23 @@
 
                 <!-- Registered Students Directory -->
                 <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 shadow-2xl">
-                    <div class="flex justify-between items-center mb-3">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-3">
                         <h3 class="text-lg font-bold text-indigo-400">🎓 Registered Students Directory</h3>
-                        <select id="adminStudentFilter" onchange="renderAdminStudents()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-white text-xs">
-                            <option value="ALL">All Batches</option>
-                            <option value="2027">2027 A/L</option>
-                            <option value="2029">2029 A/L</option>
-                        </select>
+                        <div class="flex gap-2">
+                            <select id="adminStudentFilter" onchange="renderAdminStudents()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-white text-xs">
+                                <option value="ALL">All Batches</option>
+                                <option value="2027">2027 A/L</option>
+                                <option value="2029">2029 A/L</option>
+                            </select>
+                            <select id="adminClassFilter" onchange="renderAdminStudents()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-white text-xs">
+                                <option value="ALL">All Classes</option>
+                                <option value="Theory">Theory</option>
+                                <option value="Theory + Paper">Theory + Paper</option>
+                                <option value="Revision + Paper">Revision + Paper</option>
+                                <option value="Revision Only">Revision Only</option>
+                                <option value="Paper Only">Full Paper Only</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
@@ -439,6 +448,7 @@
                                     <th class="py-2 px-3">Index</th>
                                     <th class="py-2 px-3">Name</th>
                                     <th class="py-2 px-3">Batch</th>
+                                    <th class="py-2 px-3">Class Type</th>
                                     <th class="py-2 px-3">Center</th>
                                     <th class="py-2 px-3">WhatsApp</th>
                                 </tr>
@@ -780,20 +790,34 @@
         }
 
         function renderAdminStudents() {
-            const filter = document.getElementById("adminStudentFilter").value;
+            const batchFilter = document.getElementById("adminStudentFilter").value;
+            const classFilter = document.getElementById("adminClassFilter").value;
             const tbody = document.getElementById("studentsTableBody");
             tbody.innerHTML = "";
-            const filtered = filter === "ALL" ? allStudentsCache : allStudentsCache.filter(s => (s.batch_year || "2027").includes(filter));
+
+            const filtered = allStudentsCache.filter(s => {
+                const matchBatch = batchFilter === "ALL" || (s.batch_year || "2027").includes(batchFilter);
+                const cType = (s.class_type || "").toLowerCase();
+                const matchClass = classFilter === "ALL" || cType.includes(classFilter.toLowerCase());
+                return matchBatch && matchClass;
+            });
+
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-500">ලියාපදිංචි වූ සිසුන් නැත.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-slate-500">ලියාපදිංචි වූ සිසුන් නැත.</td></tr>`;
                 return;
             }
+
             filtered.forEach(s => {
+                const batchBadgeColor = (s.batch_year || "2027").includes("2029")
+                    ? "bg-emerald-500/20 text-emerald-300"
+                    : "bg-indigo-500/20 text-indigo-300";
+
                 tbody.innerHTML += `
                     <tr>
                         <td class="py-2 px-3 font-mono text-emerald-400">${s.student_index}</td>
                         <td class="py-2 px-3 text-white font-medium">${s.full_name}</td>
-                        <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-xs">${s.batch_year} A/L</span></td>
+                        <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-md ${batchBadgeColor} text-xs">${s.batch_year} A/L</span></td>
+                        <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-xs font-medium">${s.class_type || "-"}</span></td>
                         <td class="py-2 px-3 text-slate-300">${s.center}</td>
                         <td class="py-2 px-3 font-mono text-slate-300">${s.phone}</td>
                     </tr>
