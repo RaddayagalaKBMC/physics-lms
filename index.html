@@ -12,7 +12,7 @@
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 min-h-screen font-sans transition-colors duration-300">
 
-    <!-- Hero Header with Big Background Logo & Welcome Text -->
+    <!-- Hero Header -->
     <header class="relative bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 border-b border-indigo-500/30 py-10 px-6 shadow-2xl overflow-hidden">
         <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
             <img src="logo.jpeg" alt="Watermark Logo" class="w-[500px] h-[500px] object-contain rounded-full">
@@ -29,7 +29,7 @@
                 WELCOME to MONISHKA RADDAYAGALA'S PHYSICS CLASS
             </h1>
             
-            <p class="text-slate-300 text-sm font-medium">අපි ලියමු - 'A' අකුරින් අපේම කතාවක් </p>
+            <p class="text-slate-300 text-sm font-medium">අපි ලියමු - 'A' අකුරින් අපේම කතාවක්</p>
         </div>
 
         <div class="absolute top-4 right-6 z-20 flex gap-2">
@@ -40,7 +40,7 @@
 
     <main class="max-w-7xl mx-auto p-6">
 
-        <!-- HOME DASHBOARD WITH BACKGROUND PHOTO -->
+        <!-- HOME DASHBOARD -->
         <div id="homeDashboard" class="space-y-6 relative rounded-3xl p-6 overflow-hidden">
             <div class="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none" style="background-image: url('bg.PNG');"></div>
 
@@ -51,14 +51,14 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                    <!-- Card 1: 2027 / General -->
+                    <!-- Card 1: 2027 A/L -->
                     <div onclick="openBatchAuth('2027')" class="bg-slate-900/80 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 shadow-xl cursor-pointer transition transform hover:-translate-y-1 text-center space-y-3 backdrop-blur-md">
                         <div class="text-4xl">👤</div>
                         <h3 class="text-xl font-bold text-white">2027 A/L Register & Login</h3>
                         <p class="text-xs text-slate-400">2027 සිසුන් ලියාපදිංචි වීම සහ ගිණුමට පිවිසීම.</p>
                     </div>
 
-                    <!-- NEW Card: 2029 A/L Portal -->
+                    <!-- Card 2: 2029 A/L -->
                     <div onclick="openBatchAuth('2029')" class="bg-slate-900/80 hover:bg-emerald-950/40 border border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-6 shadow-xl cursor-pointer transition transform hover:-translate-y-1 text-center space-y-3 backdrop-blur-md">
                         <div class="text-4xl">🌟</div>
                         <div class="inline-block bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">New Batch</div>
@@ -66,42 +66,42 @@
                         <p class="text-xs text-slate-400">2029 අලුත් සිසුන් ලියාපදිංචි වීම සහ ගිණුමට පිවිසීම.</p>
                     </div>
 
-                    <!-- Card 2 -->
+                    <!-- Card 3: Profile -->
                     <div onclick="switchTab('profileTab')" class="bg-slate-900/80 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 shadow-xl cursor-pointer transition transform hover:-translate-y-1 text-center space-y-3 backdrop-blur-md">
                         <div class="text-4xl">🎓</div>
                         <h3 class="text-xl font-bold text-white">My Profile & ID Card</h3>
                         <p class="text-xs text-slate-400">ඩිජිටල් QR හැඳුනුම්පත සහ ලකුණු ප්‍රගති ප්‍රස්තාරය.</p>
                     </div>
 
-                    <!-- Card 3 -->
+                    <!-- Card 4: Exam -->
                     <div onclick="switchTab('examTab')" class="bg-slate-900/80 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 shadow-xl cursor-pointer transition transform hover:-translate-y-1 text-center space-y-3 backdrop-blur-md">
                         <div class="text-4xl">⏱️</div>
                         <h3 class="text-xl font-bold text-white">Online MCQ Exam</h3>
                         <p class="text-xs text-slate-400">පැය 2 ක Countdown Timer එකක් සහිත ඔන්ලයින් ප්‍රශ්න පත්‍ර.</p>
                     </div>
 
-                    <!-- Card 4 -->
+                    <!-- Card 5: Hall of Fame -->
                     <div onclick="switchTab('hallOfFameTab')" class="bg-slate-900/80 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 shadow-xl cursor-pointer transition transform hover:-translate-y-1 text-center space-y-3 backdrop-blur-md">
                         <div class="text-4xl">🏆</div>
                         <h3 class="text-xl font-bold text-white">Hall of Fame (Top 10)</h3>
                         <p class="text-xs text-slate-400">ප්‍රශ්න පත්‍රවල ඉහළම ලකුණු ලබාගත් දක්ෂ සිසුන් 10 දෙනා.</p>
                     </div>
 
-                    <!-- Card 5 -->
+                    <!-- Card 6: Resources -->
                     <div onclick="switchTab('resourcesTab')" class="bg-slate-900/80 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 shadow-xl cursor-pointer transition transform hover:-translate-y-1 text-center space-y-3 backdrop-blur-md">
                         <div class="text-4xl">🎥</div>
                         <h3 class="text-xl font-bold text-white">Videos & Papers Library</h3>
                         <p class="text-xs text-slate-400">2027 & 2029 පන්ති වීඩියෝ, ප්‍රශ්න පත්‍ර සහ ටියුට්.</p>
                     </div>
 
-                    <!-- Card 6 -->
+                    <!-- Card 7: Fees -->
                     <div onclick="switchTab('feesTab')" class="bg-slate-900/80 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 shadow-xl cursor-pointer transition transform hover:-translate-y-1 text-center space-y-3 backdrop-blur-md">
                         <div class="text-4xl">💳</div>
                         <h3 class="text-xl font-bold text-white">Fees & Slip Upload</h3>
                         <p class="text-xs text-slate-400">බැංකු ගිණුම් විස්තර සහ පන්ති ගාස්තු ගෙවූ රිසිට්පත් යැවීම.</p>
                     </div>
 
-                    <!-- Card 7 -->
+                    <!-- Card 8: Admin -->
                     <div onclick="switchTab('adminTab')" class="bg-slate-900/80 hover:bg-rose-950/40 border border-slate-800 hover:border-rose-500/50 rounded-2xl p-6 shadow-xl cursor-pointer transition transform hover:-translate-y-1 text-center space-y-3 md:col-span-2 lg:col-span-2 backdrop-blur-md">
                         <div class="text-4xl">⚙️</div>
                         <h3 class="text-xl font-bold text-white">Teacher Admin Panel</h3>
@@ -113,7 +113,6 @@
 
         <!-- TAB 1: STUDENT REGISTER & LOGIN -->
         <div id="authTab" class="tab-content hidden space-y-6">
-            <!-- Quick Batch Switcher Tabs -->
             <div class="flex justify-center gap-3">
                 <button id="authBtn2027" onclick="selectAuthBatch('2027')" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 text-white shadow-lg transition">2027 A/L Batch</button>
                 <button id="authBtn2029" onclick="selectAuthBatch('2029')" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 hover:bg-emerald-600 hover:text-white border border-slate-700 transition">🌟 2029 A/L Batch</button>
@@ -294,7 +293,7 @@
             </div>
         </div>
 
-        <!-- TAB 4: HALL OF FAME (TOP 10 LEADERBOARD) -->
+        <!-- TAB 4: HALL OF FAME -->
         <div id="hallOfFameTab" class="tab-content hidden max-w-4xl mx-auto bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-6">
             <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                 <h2 class="text-xl font-bold text-amber-400">🏆 Top 10 Hall of Fame</h2>
@@ -316,7 +315,7 @@
             </div>
         </div>
 
-        <!-- TAB 5: RESOURCES HUB WITH 2027 / 2029 TABS -->
+        <!-- TAB 5: RESOURCES HUB -->
         <div id="resourcesTab" class="tab-content hidden space-y-6">
             <div class="flex flex-col md:flex-row justify-between items-center border-b border-slate-800 pb-3 gap-4">
                 <h2 class="text-xl font-bold text-indigo-400">🎥 Class Videos & Papers Library</h2>
@@ -402,7 +401,7 @@
                     </div>
                 </div>
 
-                <!-- Upload Resource with Batch Selector -->
+                <!-- Upload Resource -->
                 <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 shadow-2xl">
                     <h3 class="text-lg font-bold text-emerald-400 mb-3 border-b border-slate-800 pb-2">📤 Upload Class Video / Paper / Tute</h3>
                     <form id="resourceUploadForm" class="grid grid-cols-1 md:grid-cols-5 gap-3 text-sm">
@@ -455,7 +454,12 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
                             <thead>
-                                <tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">Index</th><th class="py-2 px-3">Name</th><th class="py-2 px-3">Month</th><th class="py-2 px-3">Slip</th></tr>
+                                <tr class="text-slate-400 border-b border-slate-800">
+                                    <th class="py-2 px-3">Index</th>
+                                    <th class="py-2 px-3">Name</th>
+                                    <th class="py-2 px-3">Month</th>
+                                    <th class="py-2 px-3">Slip</th>
+                                </tr>
                             </thead>
                             <tbody id="slipsTableBody" class="divide-y divide-slate-800/60"></tbody>
                         </table>
@@ -471,3 +475,394 @@
         let progressChartInstance = null;
         let allResourcesCache = [];
         let allStudentsCache = [];
+        let currentResourceFilter = 'ALL';
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+            }
+        }
+
+        function goHome() {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('homeDashboard').classList.remove('hidden');
+        }
+
+        function switchTab(tabId) {
+            document.getElementById('homeDashboard').classList.add('hidden');
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            if (tabId === 'resourcesTab') loadResources();
+            if (tabId === 'hallOfFameTab') loadHallOfFame();
+        }
+
+        function openBatchAuth(batch) {
+            switchTab('authTab');
+            selectAuthBatch(batch);
+        }
+
+        function selectAuthBatch(batch) {
+            document.getElementById("regBatch").value = batch;
+            const btn27 = document.getElementById("authBtn2027");
+            const btn29 = document.getElementById("authBtn2029");
+            const loginInput = document.getElementById("loginIndex");
+            const regType = document.getElementById("regType");
+
+            if (batch === '2029') {
+                btn29.className = "px-6 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow-lg transition";
+                btn27.className = "px-6 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 border border-slate-700 transition";
+                loginInput.placeholder = "උදා: MR29-001";
+                regType.value = "Theory";
+                document.getElementById("regFormHeading").textContent = "📝 2029 A/L Self-Registration Form (අලුත් සිසුන් ලියාපදිංචි වීම)";
+            } else {
+                btn27.className = "px-6 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 text-white shadow-lg transition";
+                btn29.className = "px-6 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 border border-slate-700 transition";
+                loginInput.placeholder = "උදා: MR27-001";
+                regType.value = "Revision + Paper";
+                document.getElementById("regFormHeading").textContent = "📝 2027 A/L Self-Registration Form (අලුත් සිසුන් ලියාපදිංචි වීම)";
+            }
+        }
+
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const selectedBatch = document.getElementById("regBatch").value;
+            const payload = {
+                full_name: document.getElementById("regName").value,
+                school: document.getElementById("regSchool").value,
+                batch_year: selectedBatch,
+                center: document.getElementById("regCenter").value,
+                class_type: document.getElementById("regType").value,
+                phone: document.getElementById("regPhone").value,
+                password: document.getElementById("regPass").value
+            };
+            const res = await fetch(`${API}/students/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+                const data = await res.json();
+                document.getElementById("newGeneratedIndex").textContent = data.student.student_index;
+                document.getElementById("regSuccessBox").classList.remove("hidden");
+                document.getElementById("loginIndex").value = data.student.student_index;
+                document.getElementById("registerForm").reset();
+                document.getElementById("regBatch").value = selectedBatch;
+            }
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                student_index: document.getElementById("loginIndex").value.trim(),
+                password: document.getElementById("loginPass").value
+            };
+            const res = await fetch(`${API}/students/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                alert("Index අංකය හෝ Password එක වැරදියි!");
+                return;
+            }
+            const data = await res.json();
+            renderStudentProfile(data);
+            switchTab('profileTab');
+        });
+
+        function renderStudentProfile(data) {
+            const p = data.profile;
+            document.getElementById("profileEmptyPrompt").classList.add("hidden");
+            document.getElementById("profileDashboard").classList.remove("hidden");
+
+            document.getElementById("profName").textContent = p.full_name;
+            document.getElementById("profSchool").textContent = p.school;
+            document.getElementById("profBatch").textContent = `${p.batch_year} A/L`;
+            document.getElementById("profIndex").textContent = p.student_index;
+            document.getElementById("profCenter").textContent = p.center;
+            document.getElementById("profType").textContent = p.class_type;
+            document.getElementById("profAttCount").textContent = `${data.attendance_count} Days`;
+            
+            const feeEl = document.getElementById("profFeeStatus");
+            if (data.fee_paid) {
+                feeEl.textContent = "Verified (Paid)";
+                feeEl.className = "font-bold text-emerald-400";
+            } else {
+                feeEl.textContent = "Not Verified";
+                feeEl.className = "font-bold text-rose-400";
+            }
+
+            document.getElementById("profQr").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(p.student_index)}`;
+
+            const history = data.exam_history;
+            const tbody = document.getElementById("studentHistoryBody");
+            tbody.innerHTML = "";
+
+            if (history.length > 0) {
+                history.forEach(h => {
+                    tbody.innerHTML += `
+                        <tr class="border-b border-slate-800/50">
+                            <td class="py-2.5 px-3 font-semibold text-indigo-300">${h.paper_id}</td>
+                            <td class="py-2.5 px-3">${h.mcq_marks}</td>
+                            <td class="py-2.5 px-3">${h.essay_marks}</td>
+                            <td class="py-2.5 px-3 font-bold text-emerald-400">${h.total_marks}%</td>
+                            <td class="py-2.5 px-3 font-bold text-amber-400">#${h.rank}</td>
+                            <td class="py-2.5 px-3">${h.z_score}</td>
+                        </tr>
+                    `;
+                });
+
+                const ctx = document.getElementById("progressLineChart").getContext("2d");
+                if (progressChartInstance) progressChartInstance.destroy();
+                progressChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: history.map(h => h.paper_id),
+                        datasets: [
+                            { label: 'Total Marks (%)', data: history.map(h => h.total_marks), borderColor: '#34d399', backgroundColor: 'rgba(52, 211, 153, 0.2)', borderWidth: 3, tension: 0.3, fill: true },
+                            { label: 'Class Average', data: history.map(h => h.class_average), borderColor: '#818cf8', borderDash: [5, 5], borderWidth: 2, tension: 0.3 }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+                });
+            } else {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-slate-500">තවමත් ප්‍රශ්න පත්‍ර ලකුණු නැත.</td></tr>`;
+            }
+        }
+
+        let timeLeft = 7200;
+        const timerInterval = setInterval(() => {
+            if (timeLeft <= 0) { clearInterval(timerInterval); return; }
+            timeLeft--;
+            const hrs = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById("timerDisplay").textContent = `${hrs}:${mins}:${secs}`;
+        }, 1000);
+
+        function submitOnlineExam() {
+            let score = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            if (q1 && parseInt(q1.value) === 0) score += 50;
+            if (q2 && parseInt(q2.value) === 1) score += 50;
+            document.getElementById("examScoreText").textContent = `Your Score: ${score}%`;
+            document.getElementById("examResultBox").classList.remove("hidden");
+        }
+
+        async function loadHallOfFame() {
+            const paperId = document.getElementById("hofPaperId").value.trim() || "PAPER-01";
+            const res = await fetch(`${API}/paper/${paperId}/analytics`);
+            const tbody = document.getElementById("hallOfFameBody");
+            tbody.innerHTML = "";
+            if (!res.ok) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-500">දත්ත හමු නොවීය.</td></tr>`;
+                return;
+            }
+            const data = await res.json();
+            data.top_10.forEach(item => {
+                let medal = `#${item.rank}`;
+                if (item.rank === 1) medal = "🥇 1st";
+                else if (item.rank === 2) medal = "🥈 2nd";
+                else if (item.rank === 3) medal = "🥉 3rd";
+                tbody.innerHTML += `
+                    <tr class="border-b border-slate-800/50">
+                        <td class="py-2.5 px-3 font-bold text-amber-400">${medal}</td>
+                        <td class="py-2.5 px-3 font-mono">${item.student_index}</td>
+                        <td class="py-2.5 px-3 text-white font-medium">${item.student_name}</td>
+                        <td class="py-2.5 px-3 font-bold text-emerald-400">${item.total_marks}%</td>
+                        <td class="py-2.5 px-3 text-indigo-300">${item.z_score}</td>
+                    </tr>
+                `;
+            });
+        }
+        document.getElementById("hofPaperId").addEventListener("input", loadHallOfFame);
+
+        async function verifyAdminPassword() {
+            const pass = document.getElementById("adminPasswordInput").value;
+            try {
+                const res = await fetch('/admin/verify', {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ password: pass })
+                });
+                if (res.ok) {
+                    document.getElementById("adminLockBox").classList.add("hidden");
+                    document.getElementById("adminDashboard").classList.remove("hidden");
+                    loadSlips();
+                    loadAdminStudents();
+                } else {
+                    alert("වැරදි Password එකක්!");
+                }
+            } catch (err) {
+                alert("සර්වර් එක සමඟ සම්බන්ධ වීමේ දෝෂයක් සිදු විය.");
+            }
+        }
+
+        document.getElementById("paperForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                student_index: document.getElementById("subIndex").value.trim(),
+                student_name: document.getElementById("subName").value,
+                paper_id: document.getElementById("paperId").value.trim(),
+                mcq_marks: parseFloat(document.getElementById("mcqMarks").value),
+                essay_marks: parseFloat(document.getElementById("essayMarks").value),
+                unit_breakdown: { "Mechanics": 80, "Waves": 75 }
+            };
+            const res = await fetch(`${API}/paper/submit`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (res.ok) alert("ලකුණු සාර්ථකව Save විය!");
+        });
+
+        document.getElementById("attendanceForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                student_index: document.getElementById("attIndex").value.trim(),
+                student_name: document.getElementById("attName").value,
+                class_date: document.getElementById("attDate").value,
+                status: "Present"
+            };
+            const res = await fetch(`${API}/attendance/mark`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (res.ok) alert("පැමිණීම සටහන් විය!");
+        });
+
+        document.getElementById("resourceUploadForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById("resTitle").value,
+                batch_year: document.getElementById("resBatch").value,
+                category: document.getElementById("resCategory").value,
+                link: document.getElementById("resLink").value,
+                description: `${document.getElementById("resBatch").value} A/L Class resource uploaded by teacher.`
+            };
+            const res = await fetch(`${API}/resources/add`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+                alert("Resource Uploaded Successfully!");
+                document.getElementById("resourceUploadForm").reset();
+            }
+        });
+
+        document.getElementById("slipUploadForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append("student_index", document.getElementById("slipIndex").value);
+            formData.append("student_name", document.getElementById("slipName").value);
+            formData.append("month", document.getElementById("slipMonth").value);
+            formData.append("file", document.getElementById("slipFile").files[0]);
+            const res = await fetch(`${API}/fees/upload-slip`, { method: "POST", body: formData });
+            if (res.ok) {
+                alert("Slip Uploaded Successfully!");
+                document.getElementById("slipUploadForm").reset();
+            }
+        });
+
+        async function loadAdminStudents() {
+            const res = await fetch(`${API}/students/all`);
+            allStudentsCache = await res.json();
+            renderAdminStudents();
+        }
+
+        function renderAdminStudents() {
+            const filter = document.getElementById("adminStudentFilter").value;
+            const tbody = document.getElementById("studentsTableBody");
+            tbody.innerHTML = "";
+            const filtered = filter === "ALL" ? allStudentsCache : allStudentsCache.filter(s => (s.batch_year || "2027").includes(filter));
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-500">ලියාපදිංචි වූ සිසුන් නැත.</td></tr>`;
+                return;
+            }
+            filtered.forEach(s => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="py-2 px-3 font-mono text-emerald-400">${s.student_index}</td>
+                        <td class="py-2 px-3 text-white font-medium">${s.full_name}</td>
+                        <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-xs">${s.batch_year} A/L</span></td>
+                        <td class="py-2 px-3 text-slate-300">${s.center}</td>
+                        <td class="py-2 px-3 font-mono text-slate-300">${s.phone}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        async function loadSlips() {
+            const res = await fetch(`${API}/fees/slips`);
+            const slips = await res.json();
+            const tbody = document.getElementById("slipsTableBody");
+            tbody.innerHTML = "";
+            slips.forEach(s => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="py-2 px-3 font-mono">${s.student_index}</td>
+                        <td class="py-2 px-3 text-white">${s.student_name}</td>
+                        <td class="py-2 px-3">${s.month}</td>
+                        <td class="py-2 px-3"><a href="${API}${s.file_url}" target="_blank" class="text-indigo-400 underline">View Slip 👁️</a></td>
+                    </tr>
+                `;
+            });
+        }
+
+        async function loadResources() {
+            const res = await fetch(`${API}/resources/all`);
+            allResourcesCache = await res.json();
+            filterResources(currentResourceFilter);
+        }
+
+        function filterResources(batch) {
+            currentResourceFilter = batch;
+            const activeClass = "px-4 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition";
+            const inactiveClass = "px-4 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 transition";
+            
+            document.getElementById("resTabAll").className = batch === 'ALL' ? activeClass : inactiveClass;
+            document.getElementById("resTab2027").className = batch === '2027' ? activeClass : inactiveClass;
+            document.getElementById("resTab2029").className = batch === '2029' ? "px-4 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition" : inactiveClass;
+
+            const grid = document.getElementById("resourcesGrid");
+            grid.innerHTML = "";
+            
+            const filtered = batch === 'ALL' 
+                ? allResourcesCache 
+                : allResourcesCache.filter(item => (item.batch_year || "2027").includes(batch));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500">මෙම කණ්ඩායම සඳහා තවමත් වීඩියෝ හෝ පත්‍රිකා ඇතුළත් කර නැත.</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const itemBatch = item.batch_year || "2027";
+                const badgeColor = itemBatch === "2029" ? "bg-emerald-500/20 text-emerald-300" : "bg-indigo-500/20 text-indigo-300";
+                grid.innerHTML += `
+                    <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-xl p-5 shadow-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex gap-2 items-center">
+                                <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 font-semibold">${item.category}</span>
+                                <span class="text-xs px-2.5 py-1 rounded-full ${badgeColor} font-semibold">${itemBatch} A/L</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mt-2">${item.title}</h3>
+                            <p class="text-slate-400 text-sm mt-1">${item.description}</p>
+                        </div>
+                        <a href="${item.link}" target="_blank" class="mt-4 block text-center bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 rounded-xl transition text-sm">Open / Watch 🎬</a>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
